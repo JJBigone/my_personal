@@ -4,6 +4,7 @@ import { portfolioService } from '../services/portfolioService';
 import type { Project } from '../types/portfolio';
 import { ProjectCard } from '../components/projects/ProjectCard';
 import Folder, { type FolderItem } from '../components/ui/Folder';
+import { ImageLightbox } from '../components/ui/ImageLightbox';
 import { Sparkles, ArrowRight, Layers, LayoutGrid, Search, Filter, X, FileText } from 'lucide-react';
 
 export const ProjectsPage: React.FC = () => {
@@ -25,30 +26,82 @@ export const ProjectsPage: React.FC = () => {
 
   const [projects, setProjects] = useState<Project[]>([]);
   const [loading, setLoading] = useState(true);
-  const [selectedCategory, setSelectedCategory] = useState<string>('All');
+
+  // Read initial category from URL param (?category=...) or fallback to sessionStorage / default 'All'
+  const [selectedCategory, setSelectedCategory] = useState<string>(() => {
+    const urlCat = searchParams.get('category');
+    if (urlCat) return urlCat;
+    try {
+      const saved = sessionStorage.getItem('workshops_selected_category');
+      if (saved) return saved;
+    } catch {
+      // ignore
+    }
+    return 'All';
+  });
+
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [activeItemToast, setActiveItemToast] = useState<{ title: string; href?: string } | null>(null);
   const [isFolderModalOpen, setIsFolderModalOpen] = useState(false);
+  const [previewProject, setPreviewProject] = useState<Project | null>(null);
 
   const toastRef = useRef<HTMLDivElement>(null);
 
-  // Sync viewMode changes to URL and sessionStorage
-  const handleViewModeChange = useCallback((mode: 'folders' | 'grid') => {
-    setViewMode(mode);
+  // Sync category changes to state, sessionStorage, and URL search params
+  const handleCategoryChange = useCallback((category: string) => {
+    setSelectedCategory(category);
     try {
-      sessionStorage.setItem('workshops_view_mode', mode);
+      sessionStorage.setItem('workshops_selected_category', category);
     } catch {
       // ignore
     }
     setSearchParams(
       (prev) => {
         const next = new URLSearchParams(prev);
-        next.set('view', mode);
+        if (category && category !== 'All') {
+          next.set('category', category);
+        } else {
+          next.delete('category');
+        }
         return next;
       },
       { replace: true }
     );
   }, [setSearchParams]);
+
+  // Sync viewMode changes to URL and sessionStorage
+  const handleViewModeChange = useCallback((mode: 'folders' | 'grid', categoryOverride?: string) => {
+    setViewMode(mode);
+    try {
+      sessionStorage.setItem('workshops_view_mode', mode);
+    } catch {
+      // ignore
+    }
+
+    const targetCat = categoryOverride !== undefined ? categoryOverride : selectedCategory;
+    if (categoryOverride !== undefined) {
+      setSelectedCategory(categoryOverride);
+      try {
+        sessionStorage.setItem('workshops_selected_category', categoryOverride);
+      } catch {
+        // ignore
+      }
+    }
+
+    setSearchParams(
+      (prev) => {
+        const next = new URLSearchParams(prev);
+        next.set('view', mode);
+        if (targetCat && targetCat !== 'All') {
+          next.set('category', targetCat);
+        } else {
+          next.delete('category');
+        }
+        return next;
+      },
+      { replace: true }
+    );
+  }, [setSearchParams, selectedCategory]);
 
   // Sync if URL search params change (e.g. user navigated back from project detail with ?view=grid)
   useEffect(() => {
@@ -68,7 +121,26 @@ export const ProjectsPage: React.FC = () => {
         // ignore
       }
     }
-  }, [searchParams, viewMode]);
+
+    const urlCat = searchParams.get('category');
+    if (urlCat && urlCat !== selectedCategory) {
+      setSelectedCategory(urlCat);
+      try {
+        sessionStorage.setItem('workshops_selected_category', urlCat);
+      } catch {
+        // ignore
+      }
+    } else if (!urlCat && searchParams.has('view')) {
+      try {
+        const saved = sessionStorage.getItem('workshops_selected_category');
+        if (saved && saved !== selectedCategory) {
+          setSelectedCategory(saved);
+        }
+      } catch {
+        // ignore
+      }
+    }
+  }, [searchParams, viewMode, selectedCategory]);
 
   useEffect(() => {
     // If the cache contains legacy initial mock data, clear it so user starts fresh
@@ -142,6 +214,17 @@ export const ProjectsPage: React.FC = () => {
   const unit1Items: FolderItem[] = useMemo(() => {
     return projects
       .filter((p) => p.category?.includes('หน่วยการเรียนรู้ที่ 1') || p.tags?.some(t => t.includes('หน่วยการเรียนรู้ที่ 1')))
+      .map((p) => ({
+        title: p.title,
+        description: p.short_description,
+        image: p.cover_image_url,
+        href: `/projects/${p.slug}`,
+      }));
+  }, [projects]);
+
+  const unit2Items: FolderItem[] = useMemo(() => {
+    return projects
+      .filter((p) => p.category?.includes('หน่วยการเรียนรู้ที่ 2') || p.tags?.some(t => t.includes('หน่วยการเรียนรู้ที่ 2')))
       .map((p) => ({
         title: p.title,
         description: p.short_description,
@@ -268,14 +351,13 @@ export const ProjectsPage: React.FC = () => {
             }
           }}
         >
-          <div className="w-full flex justify-center items-center py-10">
+          <div className="w-full flex flex-col lg:flex-row justify-center items-center gap-12 lg:gap-20 xl:gap-28 py-10">
             {/* 1. การพัฒนาระบบสารสนเทศ หน่วยการเรียนรู้ที่ 1 */}
             <div 
               className="flex flex-col items-center relative transition-all duration-300 cursor-pointer group"
               onClick={() => {
-                setSelectedCategory('All');
                 setSearchQuery('');
-                handleViewModeChange('grid');
+                handleViewModeChange('grid', 'การพัฒนาระบบสารสนเทศ หน่วยการเรียนรู้ที่ 1');
               }}
             >
               <Folder
@@ -292,9 +374,8 @@ export const ProjectsPage: React.FC = () => {
                   if (item && typeof item === 'object' && 'href' in item && item.href) {
                     navigate(item.href);
                   } else {
-                    setSelectedCategory('All');
                     setSearchQuery('');
-                    handleViewModeChange('grid');
+                    handleViewModeChange('grid', 'การพัฒนาระบบสารสนเทศ หน่วยการเรียนรู้ที่ 1');
                   }
                 }}
               />
@@ -312,14 +393,65 @@ export const ProjectsPage: React.FC = () => {
                   type="button"
                   onClick={(e) => {
                     e.stopPropagation();
-                    setSelectedCategory('All');
                     setSearchQuery('');
-                    handleViewModeChange('grid');
+                    handleViewModeChange('grid', 'การพัฒนาระบบสารสนเทศ หน่วยการเรียนรู้ที่ 1');
                   }}
                   className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#355746] hover:bg-[#243D32] text-[#FAF8F2] font-bold text-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer"
                 >
                   <LayoutGrid className="w-4 h-4 text-[#D9C8AA]" />
                   <span>เปิดดูในมุมมอง Grid ({unit1Items.length} ชิ้น)</span>
+                </button>
+              </div>
+            </div>
+
+            {/* 2. หลักการและแนวคิดเชิงวัตถุ หน่วยการเรียนรู้ที่ 2 */}
+            <div 
+              className="flex flex-col items-center relative transition-all duration-300 cursor-pointer group"
+              onClick={() => {
+                setSearchQuery('');
+                handleViewModeChange('grid', 'หลักการและแนวคิดเชิงวัตถุ หน่วยการเรียนรู้ที่ 2');
+              }}
+            >
+              <Folder
+                label="หลักการและแนวคิดเชิงวัตถุ หน่วยการเรียนรู้ที่ 2"
+                mode="flap"
+                variant="solid"
+                color="#80634D"
+                paperColor="#FAF8F2"
+                theme="light"
+                size={1.25}
+                draggable={false}
+                items={unit2Items}
+                onItemClick={(item) => {
+                  if (item && typeof item === 'object' && 'href' in item && item.href) {
+                    navigate(item.href);
+                  } else {
+                    setSearchQuery('');
+                    handleViewModeChange('grid', 'หลักการและแนวคิดเชิงวัตถุ หน่วยการเรียนรู้ที่ 2');
+                  }
+                }}
+              />
+              <div className="mt-8 text-center max-w-[340px] space-y-3">
+                <div>
+                  <span className="text-lg sm:text-xl font-black text-[#80634D] tracking-wide block leading-snug group-hover:text-[#4B382D] transition-colors">
+                    หลักการและแนวคิดเชิงวัตถุ
+                  </span>
+                  <span className="text-xs sm:text-sm font-bold text-[#355746] block mt-1">
+                    หน่วยการเรียนรู้ที่ 2
+                  </span>
+                </div>
+                
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setSearchQuery('');
+                    handleViewModeChange('grid', 'หลักการและแนวคิดเชิงวัตถุ หน่วยการเรียนรู้ที่ 2');
+                  }}
+                  className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#80634D] hover:bg-[#4B382D] text-[#FAF8F2] font-bold text-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer"
+                >
+                  <LayoutGrid className="w-4 h-4 text-[#D9C8AA]" />
+                  <span>เปิดดูในมุมมอง Grid ({unit2Items.length} ชิ้น)</span>
                 </button>
               </div>
             </div>
@@ -338,8 +470,8 @@ export const ProjectsPage: React.FC = () => {
                 <button
                   key={cat}
                   type="button"
-                  onClick={() => setSelectedCategory(cat)}
-                  className={`px-4 py-2 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#355746] ${
+                  onClick={() => handleCategoryChange(cat)}
+                  className={`px-4 py-2 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#355746] cursor-pointer ${
                     selectedCategory === cat
                       ? 'bg-[#355746] text-[#FAF8F2] shadow-sm'
                       : 'bg-[#FAF8F2]/60 hover:bg-[#FAF8F2] text-[#4B382D]'
@@ -383,9 +515,9 @@ export const ProjectsPage: React.FC = () => {
                 type="button"
                 onClick={() => {
                   setSearchQuery('');
-                  setSelectedCategory('All');
+                  handleCategoryChange('All');
                 }}
-                className="text-[#355746] font-semibold hover:underline"
+                className="text-[#355746] font-semibold hover:underline cursor-pointer"
               >
                 ล้างการค้นหาทั้งหมด
               </button>
@@ -416,8 +548,8 @@ export const ProjectsPage: React.FC = () => {
                   {selectedCategory !== 'All' && (
                     <button
                       type="button"
-                      onClick={() => setSelectedCategory('All')}
-                      className="px-5 py-2 rounded-full bg-[#FAF8F2] border border-[#355746] text-[#355746] text-xs font-semibold hover:bg-[#355746] hover:text-white transition-colors"
+                      onClick={() => handleCategoryChange('All')}
+                      className="px-5 py-2 rounded-full bg-[#FAF8F2] border border-[#355746] text-[#355746] text-xs font-semibold hover:bg-[#355746] hover:text-white transition-colors cursor-pointer"
                     >
                       ค้นหาคำนี้ในทุกหมวดหมู่ (All)
                     </button>
@@ -426,7 +558,7 @@ export const ProjectsPage: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => setSearchQuery('')}
-                      className="px-5 py-2 rounded-full bg-[#355746] text-[#FAF8F2] text-xs font-semibold hover:bg-[#243D32] transition-colors"
+                      className="px-5 py-2 rounded-full bg-[#355746] text-[#FAF8F2] text-xs font-semibold hover:bg-[#243D32] transition-colors cursor-pointer"
                     >
                       ล้างคำค้นหา
                     </button>
@@ -440,6 +572,7 @@ export const ProjectsPage: React.FC = () => {
                     key={project.id}
                     project={project}
                     featured={idx === 0 && selectedCategory === 'All' && !searchQuery}
+                    onPreview={(proj) => setPreviewProject(proj)}
                   />
                 ))}
               </div>
@@ -447,6 +580,22 @@ export const ProjectsPage: React.FC = () => {
           </section>
         </div>
       )}
+
+      {/* In-App Fullscreen Image Lightbox */}
+      <ImageLightbox
+        isOpen={Boolean(previewProject)}
+        onClose={() => setPreviewProject(null)}
+        imageUrl={previewProject?.cover_image_url || ''}
+        title={previewProject?.title}
+        category={previewProject?.category}
+        images={
+          previewProject?.gallery_images && previewProject.gallery_images.length > 0
+            ? previewProject.gallery_images
+            : previewProject?.cover_image_url
+            ? [previewProject.cover_image_url]
+            : []
+        }
+      />
 
       {/* Fullscreen Folder Overview Modal */}
       {isFolderModalOpen && (

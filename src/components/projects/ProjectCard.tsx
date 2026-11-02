@@ -2,20 +2,21 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion, useReducedMotion } from 'motion/react';
 import type { Project } from '../../types/portfolio';
-import { ArrowUpRight, Sparkles } from 'lucide-react';
+import { ArrowUpRight, Sparkles, Maximize2 } from 'lucide-react';
 
 interface ProjectCardProps {
   project: Project;
   featured?: boolean;
+  onPreview?: (project: Project) => void;
 }
 
-export const ProjectCard: React.FC<ProjectCardProps> = ({ project, featured }) => {
+export const ProjectCard: React.FC<ProjectCardProps> = ({ project, featured, onPreview }) => {
   const shouldReduceMotion = Boolean(useReducedMotion());
 
   return (
     <Link
       to={`/projects/${project.slug}`}
-      state={{ initialProject: project }}
+      state={{ initialProject: project, fromCategory: project.category }}
       className={`group block glass-panel glass-card-hover rounded-3xl overflow-hidden text-decoration-none ${
         featured ? 'md:col-span-2' : ''
       }`}
@@ -46,9 +47,25 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, featured }) =
           </div>
         )}
 
-        {/* Action arrow */}
-        <div className="absolute bottom-4 right-4 w-10 h-10 rounded-full glass-panel flex items-center justify-center text-[#243D32] group-hover:bg-[#355746] group-hover:text-[#FAF8F2] transition-all duration-300">
-          <ArrowUpRight className="w-5 h-5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+        {/* Action buttons (Preview Fullscreen & Open Workshop) */}
+        <div className="absolute bottom-4 right-4 flex items-center gap-2">
+          {onPreview && (
+            <button
+              type="button"
+              onClick={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                onPreview(project);
+              }}
+              className="w-10 h-10 rounded-full glass-panel flex items-center justify-center text-[#243D32] hover:bg-[#355746] hover:text-[#FAF8F2] transition-all duration-300 shadow-md cursor-pointer hover:scale-105 active:scale-95"
+              title="ดูรูปภาพขนาดเต็มในเว็บ"
+            >
+              <Maximize2 className="w-4 h-4" />
+            </button>
+          )}
+          <div className="w-10 h-10 rounded-full glass-panel flex items-center justify-center text-[#243D32] group-hover:bg-[#355746] group-hover:text-[#FAF8F2] transition-all duration-300">
+            <ArrowUpRight className="w-5 h-5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          </div>
         </div>
       </div>
 

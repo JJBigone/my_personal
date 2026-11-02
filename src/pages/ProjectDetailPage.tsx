@@ -1,8 +1,9 @@
 import React, { useEffect, useState, useCallback, useRef } from 'react';
-import { useParams, Link, useLocation } from 'react-router-dom';
+import { useParams, Link, useLocation, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
 import { portfolioService } from '../services/portfolioService';
 import type { Project } from '../types/portfolio';
+import { ImageLightbox } from '../components/ui/ImageLightbox';
 import { 
   ArrowLeft, 
   ExternalLink, 
@@ -22,15 +23,28 @@ import { StaggerContainer, StaggerItem } from '../components/motion/StaggerGroup
 export const ProjectDetailPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
   const location = useLocation();
+  const navigate = useNavigate();
   const initialProject = (location.state as { initialProject?: Project } | null)?.initialProject;
 
   const [project, setProject] = useState<Project | null>(initialProject || null);
   const [loading, setLoading] = useState(!initialProject);
   const [currentSlideIndex, setCurrentSlideIndex] = useState(0);
   const [isFullscreen, setIsFullscreen] = useState(false);
+  const [isLightboxOpen, setIsLightboxOpen] = useState(false);
+  const [lightboxImageIndex, setLightboxImageIndex] = useState(0);
+
   const slideContainerRef = useRef<HTMLDivElement>(null);
   const thumbnailsRef = useRef<HTMLDivElement>(null);
   const shouldReduceMotion = Boolean(useReducedMotion());
+
+  const handleBack = useCallback(() => {
+    if (window.history.length > 1) {
+      navigate(-1);
+    } else {
+      const catParam = project?.category ? `&category=${encodeURIComponent(project.category)}` : '';
+      navigate(`/projects?view=grid${catParam}`);
+    }
+  }, [navigate, project?.category]);
 
   useEffect(() => {
     if (slug) {
@@ -120,13 +134,14 @@ export const ProjectDetailPage: React.FC = () => {
       <StaggerContainer className="space-y-12">
         {/* Back button */}
         <StaggerItem subtle>
-          <Link
-            to="/projects?view=grid"
-            className="inline-flex items-center gap-2 text-sm font-medium text-[#4B382D] hover:text-[#243D32] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#355746] rounded-full px-3 py-1 -ml-3"
+          <button
+            type="button"
+            onClick={handleBack}
+            className="inline-flex items-center gap-2 text-sm font-medium text-[#4B382D] hover:text-[#243D32] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#355746] rounded-full px-3 py-1 -ml-3 cursor-pointer"
           >
             <ArrowLeft className="w-4 h-4" />
-            <span>ย้อนกลับสู่หน้ารายการผลงาน (Grid View)</span>
-          </Link>
+            <span>ย้อนกลับสู่หน้ารายการผลงาน</span>
+          </button>
         </StaggerItem>
 
         {/* Header Info */}
@@ -176,21 +191,33 @@ export const ProjectDetailPage: React.FC = () => {
               </a>
             )}
             {project.project_url && (
-              <a
-                href={project.project_url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#355746] hover:bg-[#243D32] text-[#FAF8F2] text-sm font-semibold shadow-md transition-all hover:scale-105 active:scale-95"
-              >
-                <span>
-                  {project.project_url.endsWith('.pdf')
-                    ? 'เปิดดูเอกสาร PDF เต็มจอ'
-                    : project.project_url.match(/\.(png|jpg|jpeg|webp)$/i)
-                    ? 'เปิดดูรูปภาพต้นฉบับ'
-                    : 'Live Demonstration'}
-                </span>
-                <ExternalLink className="w-4 h-4" />
-              </a>
+              project.project_url.match(/\.(png|jpg|jpeg|webp)$/i) ? (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setLightboxImageIndex(0);
+                    setIsLightboxOpen(true);
+                  }}
+                  className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#355746] hover:bg-[#243D32] text-[#FAF8F2] text-sm font-semibold shadow-md transition-all hover:scale-105 active:scale-95 cursor-pointer"
+                >
+                  <Maximize2 className="w-4 h-4" />
+                  <span>ดูรูปภาพขนาดเต็มในเว็บ</span>
+                </button>
+              ) : (
+                <a
+                  href={project.project_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#355746] hover:bg-[#243D32] text-[#FAF8F2] text-sm font-semibold shadow-md transition-all hover:scale-105 active:scale-95"
+                >
+                  <span>
+                    {project.project_url.endsWith('.pdf')
+                      ? 'เปิดดูเอกสาร PDF เต็มจอ'
+                      : 'Live Demonstration'}
+                  </span>
+                  <ExternalLink className="w-4 h-4" />
+                </a>
+              )
             )}
           </div>
         </StaggerItem>
@@ -262,7 +289,14 @@ export const ProjectDetailPage: React.FC = () => {
               </div>
 
               {/* Main Slide Display with Animated Transition */}
-              <div className="relative w-full flex-1 flex items-center justify-center my-4 overflow-hidden rounded-2xl min-h-[300px] sm:min-h-[500px]">
+              <div 
+                className="relative w-full flex-1 flex items-center justify-center my-4 overflow-hidden rounded-2xl min-h-[300px] sm:min-h-[500px] cursor-zoom-in group"
+                onClick={() => {
+                  setLightboxImageIndex(currentSlideIndex);
+                  setIsLightboxOpen(true);
+                }}
+                title="คลิกที่สไลด์เพื่อดูรูปขนาดเต็มในเว็บ"
+              >
                 <AnimatePresence mode="wait">
                   <motion.img
                     key={currentSlideIndex}
@@ -278,19 +312,31 @@ export const ProjectDetailPage: React.FC = () => {
                   />
                 </AnimatePresence>
 
+                {/* Floating hint on slide */}
+                <div className="absolute bottom-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/70 text-white backdrop-blur-md text-[11px] font-medium pointer-events-none">
+                  <Maximize2 className="w-3.5 h-3.5 text-[#D9C8AA]" />
+                  <span>คลิกเพื่อดูสไลด์เต็มจอในเว็บ</span>
+                </div>
+
                 {/* Overlay Navigation Buttons on image for easy touch/click */}
                 <button
                   type="button"
-                  onClick={goToPrevSlide}
-                  className="absolute left-2 top-1/2 -translate-y-1/2 p-3 rounded-full bg-black/40 hover:bg-black/70 text-white backdrop-blur-md transition-all opacity-70 hover:opacity-100 hover:scale-110 active:scale-95"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    goToPrevSlide();
+                  }}
+                  className="absolute left-2 top-1/2 -translate-y-1/2 p-3 rounded-full bg-black/40 hover:bg-black/70 text-white backdrop-blur-md transition-all opacity-70 hover:opacity-100 hover:scale-110 active:scale-95 z-10 cursor-pointer"
                   aria-label="Previous Slide"
                 >
                   <ChevronLeft className="w-6 h-6" />
                 </button>
                 <button
                   type="button"
-                  onClick={goToNextSlide}
-                  className="absolute right-2 top-1/2 -translate-y-1/2 p-3 rounded-full bg-black/40 hover:bg-black/70 text-white backdrop-blur-md transition-all opacity-70 hover:opacity-100 hover:scale-110 active:scale-95"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    goToNextSlide();
+                  }}
+                  className="absolute right-2 top-1/2 -translate-y-1/2 p-3 rounded-full bg-black/40 hover:bg-black/70 text-white backdrop-blur-md transition-all opacity-70 hover:opacity-100 hover:scale-110 active:scale-95 z-10 cursor-pointer"
                   aria-label="Next Slide"
                 >
                   <ChevronRight className="w-6 h-6" />
@@ -365,16 +411,30 @@ export const ProjectDetailPage: React.FC = () => {
               </div>
             </div>
           ) : (
-            <div className="w-full rounded-3xl overflow-hidden glass-panel p-3 sm:p-5 shadow-2xl bg-gradient-to-br from-[#FAF8F2] via-white to-[#EAE4D7] border border-[#82977B]/30 flex flex-col items-center">
-              <motion.img
-                layoutId={shouldReduceMotion ? undefined : `project-cover-${project.slug || project.id}`}
-                transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-                src={project.cover_image_url}
-                alt={project.title}
-                className="w-full max-h-[85vh] object-contain rounded-2xl drop-shadow-xl"
-              />
-              <span className="text-xs text-[#746F64] mt-3 font-medium">
-                แสดงผลรูปภาพเต็มขนาด ย่อ-ขยายตามขนาดหน้าจอโดยไม่ตัดขอบ
+            <div 
+              onClick={() => {
+                setLightboxImageIndex(0);
+                setIsLightboxOpen(true);
+              }}
+              className="group relative w-full rounded-3xl overflow-hidden glass-panel p-3 sm:p-5 shadow-2xl bg-gradient-to-br from-[#FAF8F2] via-white to-[#EAE4D7] border border-[#82977B]/30 flex flex-col items-center cursor-zoom-in transition-all hover:border-[#355746]/50"
+              title="คลิกตรงไหนก็ได้บนรูปภาพเพื่อดูแบบเต็มจอในเว็บ"
+            >
+              <div className="relative w-full flex justify-center">
+                <motion.img
+                  layoutId={shouldReduceMotion ? undefined : `project-cover-${project.slug || project.id}`}
+                  transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                  src={project.cover_image_url}
+                  alt={project.title}
+                  className="w-full max-h-[85vh] object-contain rounded-2xl drop-shadow-xl transition-transform duration-300 group-hover:scale-[1.01]"
+                />
+                <div className="absolute bottom-4 right-4 flex items-center gap-2 px-4 py-2 rounded-full bg-black/70 hover:bg-black/85 text-white backdrop-blur-md text-xs font-semibold shadow-lg transition-transform group-hover:scale-105 pointer-events-none">
+                  <Maximize2 className="w-4 h-4 text-[#D9C8AA]" />
+                  <span>คลิกเพื่อดูรูปเต็มจอในเว็บ</span>
+                </div>
+              </div>
+              <span className="text-xs text-[#746F64] mt-3 font-medium flex items-center gap-1.5">
+                <span className="w-2 h-2 rounded-full bg-[#355746] animate-pulse" />
+                <span>คลิกตรงไหนก็ได้บนรูปภาพเพื่อเปิดดูขนาดเต็มภายในเว็บ (สามารถซูมและเลื่อนดูได้)</span>
               </span>
             </div>
           )}
@@ -438,15 +498,33 @@ export const ProjectDetailPage: React.FC = () => {
 
         {/* Bottom Back Button */}
         <StaggerItem className="pt-6 border-t border-[#82977B]/20 flex justify-center">
-          <Link
-            to="/projects?view=grid"
-            className="inline-flex items-center gap-2 px-8 py-3 rounded-full bg-[#355746] hover:bg-[#243D32] text-[#FAF8F2] font-bold text-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 active:scale-95"
+          <button
+            type="button"
+            onClick={handleBack}
+            className="inline-flex items-center gap-2 px-8 py-3 rounded-full bg-[#355746] hover:bg-[#243D32] text-[#FAF8F2] font-bold text-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer"
           >
             <ArrowLeft className="w-4 h-4" />
-            <span>ย้อนกลับสู่หน้ารายการผลงานทั้งหมด (Grid View)</span>
-          </Link>
+            <span>ย้อนกลับสู่หน้ารายการผลงาน</span>
+          </button>
         </StaggerItem>
       </StaggerContainer>
+
+      {/* In-App Fullscreen Image Lightbox */}
+      <ImageLightbox
+        isOpen={isLightboxOpen}
+        onClose={() => setIsLightboxOpen(false)}
+        imageUrl={project.cover_image_url || ''}
+        title={project.title}
+        category={project.category}
+        images={isSlidePresentation ? slides : (project.cover_image_url ? [project.cover_image_url] : [])}
+        currentIndex={lightboxImageIndex}
+        onNavigate={(idx) => {
+          setLightboxImageIndex(idx);
+          if (isSlidePresentation) {
+            setCurrentSlideIndex(idx);
+          }
+        }}
+      />
     </article>
   );
 };

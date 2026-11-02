@@ -105,7 +105,119 @@ export const INITIAL_PROJECTS: Project[] = [
     is_featured: false,
     status: 'published',
     created_at: new Date('2026-10-26T10:00:00').toISOString(),
-    updated_at: new Date('2026-10-26T10:00:00').toISOString(),
+    updated_at: new Date('2026-11-02T09:14:15').toISOString(),
     published_at: new Date('2026-10-26T10:00:00').toISOString()
+  },
+  // --- หน่วยการเรียนรู้ที่ 2: หลักการและแนวคิดเชิงวัตถุ (Object Oriented Concept) ---
+  // 5. งานห้า (สไลด์หลักสูตร หน่วยที่ 2)
+  {
+    id: 'unit2-oop-pptx',
+    title: 'หลักการและแนวคิดเชิงวัตถุ (สไลด์ประกอบการบรรยาย)',
+    slug: 'object-oriented-concept-oop-slide',
+    short_description: 'สไลด์ประกอบการเรียนรู้และนำเสนอ เรื่องหลักการและแนวคิดเชิงวัตถุ (Object Oriented Concept) ฉบับสมบูรณ์ (19 สไลด์)',
+    description: `เอกสารสไลด์นำเสนอฉบับสมบูรณ์ (PowerPoint Presentation) เรื่อง "หลักการและแนวคิดเชิงวัตถุ (Object Oriented Concept)" หน่วยการเรียนรู้ที่ 2 สำหรับระดับประกาศนียบัตรวิชาชีพชั้นสูง (ปวส.)
+
+ครอบคลุมหัวข้อสำคัญ:
+- ความหมายและองค์ประกอบของวัตถุ (Object, Attribute, Behavior, State, Identity)
+- แนวคิดและความสัมพันธ์ของวัตถุ (Object Modeling, Domain, Interactions, Activities)
+- ความสัมพันธ์ระหว่าง Class และ Object (Template / Blueprint vs Instance)
+- แกนหลักสำคัญของ OOP: Inheritance, Polymorphism, Abstraction, Encapsulation
+- สไลด์นำเสนอแบบ Interactive (19 สไลด์) พร้อมไฟล์เอกสาร PDF และ PowerPoint (.pptx) สำหรับดาวน์โหลด`,
+    category: 'หลักการและแนวคิดเชิงวัตถุ หน่วยการเรียนรู้ที่ 2',
+    tags: ['สไลด์นำเสนอ', 'OOP', 'Object Oriented', 'PowerPoint', 'หน่วยการเรียนรู้ที่ 2'],
+    cover_image_url: '/workshops/oop-slide-cover.png',
+    gallery_images: [
+      '/workshops/oop-slides/slide-1.png',
+      '/workshops/oop-slides/slide-2.png',
+      '/workshops/oop-slides/slide-3.png',
+      '/workshops/oop-slides/slide-4.png',
+      '/workshops/oop-slides/slide-5.png',
+      '/workshops/oop-slides/slide-6.png',
+      '/workshops/oop-slides/slide-7.png',
+      '/workshops/oop-slides/slide-8.png',
+      '/workshops/oop-slides/slide-9.png',
+      '/workshops/oop-slides/slide-10.png',
+      '/workshops/oop-slides/slide-11.png',
+      '/workshops/oop-slides/slide-12.png',
+      '/workshops/oop-slides/slide-13.png',
+      '/workshops/oop-slides/slide-14.png',
+      '/workshops/oop-slides/slide-15.png',
+      '/workshops/oop-slides/slide-16.png',
+      '/workshops/oop-slides/slide-17.png',
+      '/workshops/oop-slides/slide-18.png',
+      '/workshops/oop-slides/slide-19.png'
+    ],
+    project_url: '/workshops/วิเคราะห์และออกแบบระบบฯ.pdf',
+    source_code_url: '/workshops/วิเคราะห์และออกแบบระบบฯ.pptx',
+    technologies: ['PowerPoint (.pptx)', 'Interactive Slides', 'OOP Concept', 'System Analysis'],
+    is_featured: true,
+    status: 'published',
+    created_at: new Date('2026-11-02T08:45:00').toISOString(),
+    updated_at: new Date('2026-11-02T08:45:00').toISOString(),
+    published_at: new Date('2026-11-02T08:45:00').toISOString()
+  },
+  // 6. งานหก (Mind Map)
+  {
+    id: 'unit2-mindmap-oop',
+    title: 'แผนผังความคิดหลักการและแนวคิดเชิงวัตถุ (Mind Map OOP)',
+    slug: 'mindmap-object-oriented-concept',
+    short_description: 'แผนผังความคิด (Mind Map) สรุปภาพรวมหลักการและแนวคิดเชิงวัตถุ และแกนสำคัญ 6 ประการของ OOP',
+    description: `สื่อแผนผังความคิด (Mind Map) สรุปใจความสำคัญของหลักการและแนวคิดเชิงวัตถุ (Object Oriented Concept):
+- สรุป 7 หัวข้อย่อย: 1) Object และองค์ประกอบ 2) แนวคิดและความสัมพันธ์ 3) Objects & Classes 4) Inheritance & Method Overriding 5) Polymorphism & Upcasting 6) Abstract Class & Abstraction 7) Encapsulation
+- สรุป 6 แกนสำคัญของ OOP เพื่อให้เห็นภาพรวมและเข้าใจความเชื่อมโยงของระบบอย่างรวดเร็ว
+- เหมาะสำหรับทบทวนบทเรียนและทำความเข้าใจโครงสร้างเชิงวัตถุแบบครบวงจร`,
+    category: 'หลักการและแนวคิดเชิงวัตถุ หน่วยการเรียนรู้ที่ 2',
+    tags: ['Mind Map', 'OOP', 'แผนผังความคิด', 'หน่วยการเรียนรู้ที่ 2'],
+    cover_image_url: '/workshops/Object-Oriented Concept Mind Map.png',
+    project_url: '/workshops/Object-Oriented Concept Mind Map.png',
+    technologies: ['Mind Map', 'OOP Concepts', 'Visual Learning', 'Infographic'],
+    is_featured: false,
+    status: 'published',
+    created_at: new Date('2026-11-02T08:47:00').toISOString(),
+    updated_at: new Date('2026-11-02T09:32:04').toISOString(),
+    published_at: new Date('2026-11-02T08:47:00').toISOString()
+  },
+  // 7. งานเจ็ด (แบบฝึกหัด)
+  {
+    id: 'unit2-worksheet-oop',
+    title: 'แบบฝึกหัด หน่วยการเรียนรู้ที่ 2 หลักการและแนวคิดเชิงวัตถุ',
+    slug: 'worksheet-object-oriented-concept',
+    short_description: 'แบบฝึกหัดทบทวนความรู้ การยกตัวอย่าง Object, Attribute, Activity, Behavior และการบำรุงรักษาซอฟต์แวร์',
+    description: `แบบฝึกหัด (Worksheet) หน่วยการเรียนรู้ที่ 2 เรื่องหลักการและแนวคิดเชิงวัตถุ:
+- กิจกรรมตอนที่ 1 จงตอบคำถามพอสังเขป
+- ฝึกการวิเคราะห์และยกตัวอย่าง Object ในโลกความเป็นจริง เช่น คุณสมบัติ (Attribute) และพฤติกรรม (Behavior)
+- การระบุกิจกรรม (Activity) และการทำงานร่วมกันของวัตถุ
+- ความรู้พื้นฐานเกี่ยวกับการบำรุงรักษาซอฟต์แวร์ 4 ประเภท (Corrective, Adaptive, Perfective, Preventive Maintenance)`,
+    category: 'หลักการและแนวคิดเชิงวัตถุ หน่วยการเรียนรู้ที่ 2',
+    tags: ['แบบฝึกหัด', 'Worksheet', 'OOP', 'หน่วยการเรียนรู้ที่ 2'],
+    cover_image_url: '/workshops/Object-Oriented Concepts Worksheet.png',
+    project_url: '/workshops/Object-Oriented Concepts Worksheet.png',
+    technologies: ['Worksheet', 'Practical Exercise', 'System Design'],
+    is_featured: false,
+    status: 'published',
+    created_at: new Date('2026-11-02T08:59:00').toISOString(),
+    updated_at: new Date('2026-11-02T08:59:00').toISOString(),
+    published_at: new Date('2026-11-02T08:59:00').toISOString()
+  },
+  // 8. งานแปด (แบบทดสอบหลังเรียนพร้อมเฉลย)
+  {
+    id: 'unit2-quiz-answer-key',
+    title: 'แบบทดสอบหลังเรียนพร้อมเฉลย หน่วยการเรียนรู้ที่ 2',
+    slug: 'quiz-answer-key-object-oriented-concept',
+    short_description: 'แบบทดสอบวัดผลการเรียนรู้หลังเรียน 10 ข้อ พร้อมเฉลยและคำอธิบายเหตุผลอย่างละเอียด',
+    description: `แบบทดสอบวัดผลการเรียนรู้ หน่วยการเรียนรู้ที่ 2 หลักการและแนวคิดเชิงวัตถุ (Object Oriented Concept):
+- ข้อสอบปรนัยแบบ 4 ตัวเลือก จำนวน 10 ข้อ
+- พร้อมเฉลยคำตอบที่ถูกต้องและคำอธิบายเหตุผลประกอบอย่างละเอียดทุกข้อ
+- ครอบคลุมหัวข้อสำคัญ: นิยาม Object, การมองเชิงวัตถุ, การสร้างแบบจำลอง (Modeling), Domain, ความสัมพันธ์และปฏิสัมพันธ์, องค์ประกอบของ OOP, คุณลักษณะ 3 ประการของ Object, ความหมายของ Polymorphism และ Encapsulation`,
+    category: 'หลักการและแนวคิดเชิงวัตถุ หน่วยการเรียนรู้ที่ 2',
+    tags: ['แบบทดสอบ', 'เฉลยแบบทดสอบ', 'ประเมินผล', 'หน่วยการเรียนรู้ที่ 2'],
+    cover_image_url: '/workshops/Thai OOP Answer Key Infographic.png',
+    project_url: '/workshops/Thai OOP Answer Key Infographic.png',
+    technologies: ['Quiz Assessment', 'Answer Key', 'Infographic Design'],
+    is_featured: false,
+    status: 'published',
+    created_at: new Date('2026-11-02T09:02:00').toISOString(),
+    updated_at: new Date('2026-11-02T09:02:00').toISOString(),
+    published_at: new Date('2026-11-02T09:02:00').toISOString()
   }
 ];

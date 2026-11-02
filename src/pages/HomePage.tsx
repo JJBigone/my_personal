@@ -84,16 +84,32 @@ export const HomePage: React.FC = () => {
         alt: "SDLC Slides",
       },
       {
+        src: "/workshops/oop-slide-cover.png",
+        alt: "OOP Slides",
+      },
+      {
         src: "/workshops/อินโฟกราฟิกการพัฒนาระบบสารสนเทศ SDLC.png",
         alt: "Infographic SDLC",
+      },
+      {
+        src: "/workshops/Object-Oriented Concept Mind Map.png",
+        alt: "Mind Map OOP",
       },
       {
         src: "/workshops/แผ่นงานพัฒนาระบบสารสนเทศ.png",
         alt: "Worksheet SDLC",
       },
       {
+        src: "/workshops/Object-Oriented Concepts Worksheet.png",
+        alt: "Worksheet OOP",
+      },
+      {
         src: "/workshops/แบบทดสอบระบบสารสนเทศโทนพาสเทล.png",
         alt: "Quiz Assessment",
+      },
+      {
+        src: "/workshops/Thai OOP Answer Key Infographic.png",
+        alt: "Answer Key OOP",
       },
     ];
   }, [allProjects]);
