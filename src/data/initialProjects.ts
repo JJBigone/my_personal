@@ -219,5 +219,177 @@ export const INITIAL_PROJECTS: Project[] = [
     created_at: new Date('2026-11-02T09:02:00').toISOString(),
     updated_at: new Date('2026-11-02T09:02:00').toISOString(),
     published_at: new Date('2026-11-02T09:02:00').toISOString()
+  },
+  // --- หน่วยการเรียนรู้ที่ 3: หลักการออกแบบ ---
+  // 9. สไลด์ UML
+  {
+    id: 'unit3-uml-pptx',
+    title: 'หลักการออกแบบ UML (สไลด์ประกอบการบรรยาย)',
+    slug: 'uml-design-principles-slide',
+    short_description: 'สไลด์ประกอบการเรียนรู้เรื่องหลักการออกแบบระบบด้วย Unified Modeling Language (UML)',
+    description: `เอกสารสไลด์นำเสนอเรื่อง "หลักการออกแบบ UML" หน่วยการเรียนรู้ที่ 3
+
+ครอบคลุมหัวข้อสำคัญ:
+- ความหมายและประโยชน์ของ Unified Modeling Language (UML)
+- องค์ประกอบ Things, Relationships และ Diagrams
+- ประเภทของไดอะแกรมที่ใช้วิเคราะห์และออกแบบระบบ
+- มีทั้งไฟล์ PDF สำหรับเปิดอ่านและ PowerPoint (.pptx) สำหรับดาวน์โหลด`,
+    category: 'หลักการออกแบบ หน่วยการเรียนรู้ที่ 3',
+    tags: ['สไลด์นำเสนอ', 'UML', 'PowerPoint', 'หลักการออกแบบ', 'หน่วยการเรียนรู้ที่ 3'],
+    cover_image_url: '/workshops/uml-slides/slide-1.png',
+    gallery_images: [
+      '/workshops/uml-slides/slide-1.png',
+      '/workshops/uml-slides/slide-2.png',
+      '/workshops/uml-slides/slide-3.png',
+      '/workshops/uml-slides/slide-4.png',
+      '/workshops/uml-slides/slide-5.png',
+      '/workshops/uml-slides/slide-6.png',
+      '/workshops/uml-slides/slide-7.png',
+      '/workshops/uml-slides/slide-8.png',
+      '/workshops/uml-slides/slide-9.png',
+      '/workshops/uml-slides/slide-10.png',
+      '/workshops/uml-slides/slide-11.png',
+      '/workshops/uml-slides/slide-12.png',
+      '/workshops/uml-slides/slide-13.png',
+      '/workshops/uml-slides/slide-14.png',
+      '/workshops/uml-slides/slide-15.png',
+      '/workshops/uml-slides/slide-16.png',
+      '/workshops/uml-slides/slide-17.png',
+      '/workshops/uml-slides/slide-18.png',
+      '/workshops/uml-slides/slide-19.png',
+      '/workshops/uml-slides/slide-20.png',
+      '/workshops/uml-slides/slide-21.png',
+      '/workshops/uml-slides/slide-22.png',
+      '/workshops/uml-slides/slide-23.png',
+      '/workshops/uml-slides/slide-24.png',
+      '/workshops/uml-slides/slide-25.png',
+      '/workshops/uml-slides/slide-26.png',
+      '/workshops/uml-slides/slide-27.png',
+      '/workshops/uml-slides/slide-28.png'
+    ],
+    project_url: '/workshops/UML_Architecture_Blueprint.pdf',
+    source_code_url: '/workshops/UML_Architecture_Blueprint.pptx',
+    technologies: ['PowerPoint (.pptx)', 'UML', 'System Design', 'Software Modeling'],
+    is_featured: true,
+    status: 'published',
+    created_at: new Date('2026-11-16T10:00:00').toISOString(),
+    updated_at: new Date('2026-11-16T10:00:00').toISOString(),
+    published_at: new Date('2026-11-16T10:00:00').toISOString()
+  },
+  // 10. Mind Map UML
+  {
+    id: 'unit3-uml-mindmap',
+    title: 'แผนผังความคิดภาษา UML (Mind Map)',
+    slug: 'uml-mind-map-thai',
+    short_description: 'แผนผังความคิดสรุปความหมาย องค์ประกอบ ประเภทไดอะแกรม และข้อดีของ UML',
+    description: `สื่อแผนผังความคิด (Mind Map) สรุปภาษา UML อย่างกระชับ:
+- ความหมายและบทบาทของ UML ในการสร้างแบบจำลองเชิงวัตถุ
+- องค์ประกอบหลัก Things, Relationships และ Diagrams
+- ไดอะแกรม 9 ประเภท เช่น Use Case, Sequence, Class, Activity และ Deployment Diagram
+- ข้อดีของ UML ต่อการสื่อสาร การวิเคราะห์ และการพัฒนาระบบ`,
+    category: 'หลักการออกแบบ หน่วยการเรียนรู้ที่ 3',
+    tags: ['Mind Map', 'UML', 'แผนผังความคิด', 'หน่วยการเรียนรู้ที่ 3'],
+    cover_image_url: '/workshops/UML Mind Map Infographic in Thai.png',
+    project_url: '/workshops/UML Mind Map Infographic in Thai.png',
+    technologies: ['Mind Map', 'UML', 'Visual Learning', 'Infographic'],
+    is_featured: false,
+    status: 'published',
+    created_at: new Date('2026-11-16T09:59:00').toISOString(),
+    updated_at: new Date('2026-11-16T09:59:00').toISOString(),
+    published_at: new Date('2026-11-16T09:59:00').toISOString()
+  },
+  // --- หน่วยการเรียนรู้ที่ 4: กระบวนการคิดวิเคราะห์และออกแบบเชิงวัตถุ ---
+  // 11. สไลด์ OOAD
+  {
+    id: 'unit4-ooad-pptx',
+    title: 'กระบวนการคิดวิเคราะห์และออกแบบเชิงวัตถุ (สไลด์ OOAD)',
+    slug: 'object-oriented-analysis-and-design-slide',
+    short_description: 'สไลด์ประกอบการเรียนรู้กระบวนการคิดวิเคราะห์และออกแบบเชิงวัตถุ (OOAD) จำนวน 16 สไลด์',
+    description: `เอกสารสไลด์นำเสนอ หน่วยการเรียนรู้ที่ 4 เรื่องกระบวนการคิดวิเคราะห์และออกแบบเชิงวัตถุ (Object-Oriented Analysis and Design)
+
+ครอบคลุมแนวคิด OOAD และเสาหลักสำคัญของ OOP ได้แก่ Abstraction, Encapsulation, Inheritance และ Polymorphism พร้อมไฟล์ PDF และ PowerPoint สำหรับเปิดอ่านหรือดาวน์โหลด`,
+    category: 'กระบวนการคิดวิเคราะห์ และออกแบบเชิงวัตถุ หน่วยการเรียนรู้ที่ 4',
+    tags: ['สไลด์นำเสนอ', 'OOAD', 'PowerPoint', 'หน่วยการเรียนรู้ที่ 4'],
+    cover_image_url: '/workshops/ooad-slides/slide-1.png',
+    gallery_images: [
+      '/workshops/ooad-slides/slide-1.png',
+      '/workshops/ooad-slides/slide-2.png',
+      '/workshops/ooad-slides/slide-3.png',
+      '/workshops/ooad-slides/slide-4.png',
+      '/workshops/ooad-slides/slide-5.png',
+      '/workshops/ooad-slides/slide-6.png',
+      '/workshops/ooad-slides/slide-7.png',
+      '/workshops/ooad-slides/slide-8.png',
+      '/workshops/ooad-slides/slide-9.png',
+      '/workshops/ooad-slides/slide-10.png',
+      '/workshops/ooad-slides/slide-11.png',
+      '/workshops/ooad-slides/slide-12.png',
+      '/workshops/ooad-slides/slide-13.png',
+      '/workshops/ooad-slides/slide-14.png',
+      '/workshops/ooad-slides/slide-15.png',
+      '/workshops/ooad-slides/slide-16.png'
+    ],
+    project_url: '/workshops/Object-Oriented_Analysis_and_Design.pdf',
+    source_code_url: '/workshops/Object-Oriented_Analysis_and_Design.pptx',
+    technologies: ['PowerPoint (.pptx)', 'OOAD', 'Object-Oriented Design', 'UML'],
+    is_featured: true,
+    status: 'published',
+    created_at: new Date('2026-11-16T11:00:00').toISOString(),
+    updated_at: new Date('2026-11-16T11:00:00').toISOString(),
+    published_at: new Date('2026-11-16T11:00:00').toISOString()
+  },
+  // 12. Mind Map OOAD
+  {
+    id: 'unit4-ooad-mindmap',
+    title: 'แผนผังความคิดกระบวนการคิดวิเคราะห์และออกแบบเชิงวัตถุ',
+    slug: 'ooad-thai-mind-map',
+    short_description: 'แผนผังความคิดสรุปแนวคิด OOAD องค์ประกอบสำคัญ Class Diagram, Use Case และ UML',
+    description: 'สื่อ Mind Map ภาษาไทยสรุปภาพรวม OOAD ตั้งแต่ความหมาย องค์ประกอบของการออกแบบเชิงวัตถุ Abstraction, Class Diagram, Use Case Diagram และไดอะแกรม UML ที่เกี่ยวข้อง',
+    category: 'กระบวนการคิดวิเคราะห์ และออกแบบเชิงวัตถุ หน่วยการเรียนรู้ที่ 4',
+    tags: ['Mind Map', 'OOAD', 'แผนผังความคิด', 'หน่วยการเรียนรู้ที่ 4'],
+    cover_image_url: '/workshops/OOAD Thai Infographic Mind Map.png',
+    project_url: '/workshops/OOAD Thai Infographic Mind Map.png',
+    technologies: ['Mind Map', 'OOAD', 'Visual Learning', 'Infographic'],
+    is_featured: false,
+    status: 'published',
+    created_at: new Date('2026-11-16T10:59:00').toISOString(),
+    updated_at: new Date('2026-11-16T10:59:00').toISOString(),
+    published_at: new Date('2026-11-16T10:59:00').toISOString()
+  },
+  // 13. แบบทดสอบ 10 ข้อ
+  {
+    id: 'unit4-ooad-quiz',
+    title: 'แบบทดสอบหลังเรียน OOAD พร้อมเฉลย 10 ข้อ',
+    slug: 'ooad-quiz-answer-key-10-questions',
+    short_description: 'แบบทดสอบปรนัย 10 ข้อ พร้อมเฉลยและเหตุผลประกอบ ครอบคลุม OOAD, Class, Object Model และ OOP',
+    description: 'เฉลยแบบทดสอบหลังเรียนจำนวน 10 ข้อ พร้อมคำอธิบายเหตุผล ครอบคลุมกระบวนการ OOAD, Class, Object Model, Operation, Attributes, Inheritance, Polymorphism, Encapsulation และ Use Case Diagram',
+    category: 'กระบวนการคิดวิเคราะห์ และออกแบบเชิงวัตถุ หน่วยการเรียนรู้ที่ 4',
+    tags: ['แบบทดสอบ', 'เฉลยแบบทดสอบ', 'OOAD', '10 ข้อ', 'หน่วยการเรียนรู้ที่ 4'],
+    cover_image_url: '/workshops/Thai OOAD Answer Key Infographic.png',
+    project_url: '/workshops/Thai OOAD Answer Key Infographic.png',
+    technologies: ['Quiz Assessment', 'Answer Key', 'OOAD', 'Infographic'],
+    is_featured: false,
+    status: 'published',
+    created_at: new Date('2026-11-16T10:58:00').toISOString(),
+    updated_at: new Date('2026-11-16T10:58:00').toISOString(),
+    published_at: new Date('2026-11-16T10:58:00').toISOString()
+  },
+  // 14. แบบฝึกหัดตอบคำถาม
+  {
+    id: 'unit4-ooad-exercise',
+    title: 'แบบฝึกหัดตอบคำถาม หน่วยการเรียนรู้ที่ 4',
+    slug: 'ooad-written-exercise-infographic',
+    short_description: 'แบบฝึกหัดตอบคำถามเรื่องกระบวนการ OOAD, การออกแบบเชิงวัตถุ, Class, Visibility และ Abstraction',
+    description: 'แบบฝึกหัดพร้อมแนวคำตอบสำหรับทบทวนความเข้าใจกระบวนการ OOAD การออกแบบ Class การกำหนด Attributes และ Operations สัญลักษณ์ Visibility และประเภทของ Abstraction',
+    category: 'กระบวนการคิดวิเคราะห์ และออกแบบเชิงวัตถุ หน่วยการเรียนรู้ที่ 4',
+    tags: ['แบบฝึกหัด', 'ตอบคำถาม', 'OOAD', 'หน่วยการเรียนรู้ที่ 4'],
+    cover_image_url: '/workshops/OOAD แบบฝึกหัดฉบับอินโฟกราฟิก.png',
+    project_url: '/workshops/OOAD แบบฝึกหัดฉบับอินโฟกราฟิก.png',
+    technologies: ['Written Exercise', 'OOAD', 'Class Design', 'Infographic'],
+    is_featured: false,
+    status: 'published',
+    created_at: new Date('2026-11-16T10:57:00').toISOString(),
+    updated_at: new Date('2026-11-16T10:57:00').toISOString(),
+    published_at: new Date('2026-11-16T10:57:00').toISOString()
   }
 ];

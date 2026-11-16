@@ -233,6 +233,28 @@ export const ProjectsPage: React.FC = () => {
       }));
   }, [projects]);
 
+  const unit3Items: FolderItem[] = useMemo(() => {
+    return projects
+      .filter((p) => p.category?.includes('หน่วยการเรียนรู้ที่ 3') || p.tags?.some(t => t.includes('หน่วยการเรียนรู้ที่ 3')))
+      .map((p) => ({
+        title: p.title,
+        description: p.short_description,
+        image: p.cover_image_url,
+        href: `/projects/${p.slug}`,
+      }));
+  }, [projects]);
+
+  const unit4Items: FolderItem[] = useMemo(() => {
+    return projects
+      .filter((p) => p.category?.includes('หน่วยการเรียนรู้ที่ 4') || p.tags?.some(t => t.includes('หน่วยการเรียนรู้ที่ 4')))
+      .map((p) => ({
+        title: p.title,
+        description: p.short_description,
+        image: p.cover_image_url,
+        href: `/projects/${p.slug}`,
+      }));
+  }, [projects]);
+
 
   return (
     <div className="w-full min-h-screen pt-24 pb-16 px-4 sm:px-8 xl:px-12 flex flex-col items-center relative overflow-visible">
@@ -351,7 +373,7 @@ export const ProjectsPage: React.FC = () => {
             }
           }}
         >
-          <div className="w-full flex flex-col lg:flex-row justify-center items-center gap-12 lg:gap-20 xl:gap-28 py-10">
+          <div className="w-full grid grid-cols-1 lg:grid-cols-2 2xl:grid-cols-4 justify-items-center gap-12 lg:gap-x-16 xl:gap-x-20 py-10">
             {/* 1. การพัฒนาระบบสารสนเทศ หน่วยการเรียนรู้ที่ 1 */}
             <div 
               className="flex flex-col items-center relative transition-all duration-300 cursor-pointer group"
@@ -452,6 +474,111 @@ export const ProjectsPage: React.FC = () => {
                 >
                   <LayoutGrid className="w-4 h-4 text-[#D9C8AA]" />
                   <span>เปิดดูในมุมมอง Grid ({unit2Items.length} ชิ้น)</span>
+                </button>
+              </div>
+            </div>
+
+            {/* 3. หลักการออกแบบ หน่วยการเรียนรู้ที่ 3 */}
+            <div
+              className="flex flex-col items-center relative transition-all duration-300 cursor-pointer group"
+              onClick={() => {
+                setSearchQuery('');
+                handleViewModeChange('grid', 'หลักการออกแบบ หน่วยการเรียนรู้ที่ 3');
+              }}
+            >
+              <Folder
+                label="หลักการออกแบบ หน่วยการเรียนรู้ที่ 3"
+                mode="flap"
+                variant="solid"
+                color="#A0A37A"
+                paperColor="#FAF8F2"
+                theme="light"
+                size={1.25}
+                draggable={false}
+                items={unit3Items}
+                onItemClick={(item) => {
+                  if (item && typeof item === 'object' && 'href' in item && item.href) {
+                    navigate(item.href);
+                  } else {
+                    setSearchQuery('');
+                    handleViewModeChange('grid', 'หลักการออกแบบ หน่วยการเรียนรู้ที่ 3');
+                  }
+                }}
+              />
+              <div className="mt-8 text-center max-w-[340px] space-y-3">
+                <div>
+                  <span className="text-lg sm:text-xl font-black text-[#6F714F] tracking-wide block leading-snug group-hover:text-[#4B4D35] transition-colors">
+                    หลักการออกแบบ
+                  </span>
+                  <span className="text-xs sm:text-sm font-bold text-[#80634D] block mt-1">
+                    หน่วยการเรียนรู้ที่ 3
+                  </span>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setSearchQuery('');
+                    handleViewModeChange('grid', 'หลักการออกแบบ หน่วยการเรียนรู้ที่ 3');
+                  }}
+                  className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#6F714F] hover:bg-[#4B4D35] text-[#FAF8F2] font-bold text-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer"
+                >
+                  <LayoutGrid className="w-4 h-4 text-[#F3EBDD]" />
+                  <span>เปิดดูในมุมมอง Grid ({unit3Items.length} ชิ้น)</span>
+                </button>
+              </div>
+            </div>
+
+            {/* 4. กระบวนการคิดวิเคราะห์และออกแบบเชิงวัตถุ หน่วยที่ 4 */}
+            <div
+              className="flex flex-col items-center relative transition-all duration-300 cursor-pointer group"
+              onClick={() => {
+                setSearchQuery('');
+                handleViewModeChange('grid', 'กระบวนการคิดวิเคราะห์ และออกแบบเชิงวัตถุ หน่วยการเรียนรู้ที่ 4');
+              }}
+            >
+              <Folder
+                label="กระบวนการคิดวิเคราะห์ และออกแบบเชิงวัตถุ หน่วยการเรียนรู้ที่ 4"
+                mode="flap"
+                variant="solid"
+                color="#4F6332"
+                paperColor="#FAF8F2"
+                theme="light"
+                size={1.25}
+                draggable={false}
+                items={unit4Items}
+                onItemClick={(item) => {
+                  if (item && typeof item === 'object' && 'href' in item && item.href) {
+                    navigate(item.href);
+                  } else {
+                    setSearchQuery('');
+                    handleViewModeChange('grid', 'กระบวนการคิดวิเคราะห์ และออกแบบเชิงวัตถุ หน่วยการเรียนรู้ที่ 4');
+                  }
+                }}
+              />
+              <div className="mt-8 text-center max-w-[340px] space-y-3">
+                <div>
+                  <span className="text-lg sm:text-xl font-black text-[#4F6332] tracking-wide block leading-snug group-hover:text-[#314020] transition-colors">
+                    กระบวนการคิดวิเคราะห์
+                    <span className="block">และออกแบบเชิงวัตถุ</span>
+                  </span>
+                  <span className="text-xs sm:text-sm font-bold text-[#80634D] block mt-1">
+                    หน่วยการเรียนรู้ที่ 4
+                  </span>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setSearchQuery('');
+                    handleViewModeChange('grid', 'กระบวนการคิดวิเคราะห์ และออกแบบเชิงวัตถุ หน่วยการเรียนรู้ที่ 4');
+                  }}
+                  className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#4F6332] hover:bg-[#314020] text-[#FAF8F2] font-bold text-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer"
+                >
+                  <LayoutGrid className="w-4 h-4 text-[#F3EBDD]" />
+                  <span>เปิดดูในมุมมอง Grid ({unit4Items.length} ชิ้น)</span>
                 </button>
               </div>
             </div>
