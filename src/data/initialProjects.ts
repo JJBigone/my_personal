@@ -1,5 +1,69 @@
 import type { Project } from '../types/portfolio';
 
+export const UNIT5_CATEGORY = 'โมเดลที่ใช้ออกแบบเชิงวัตถุ หน่วยการเรียนรู้ที่ 5';
+const unit5Assets = '/workshops/workshop-5';
+const unit5Defaults = {
+  category: UNIT5_CATEGORY,
+  is_featured: false,
+  status: 'published',
+  created_at: '2026-11-23T00:00:00+07:00',
+  updated_at: '2026-11-23T00:00:00+07:00',
+  published_at: '2026-11-23T00:00:00+07:00',
+} as const;
+
+export const UNIT5_PROJECTS: Project[] = [
+  {
+    ...unit5Defaults,
+    id: 'unit5-object-modeling-pptx',
+    title: 'โมเดลที่ใช้ออกแบบเชิงวัตถุ (สไลด์ UML)',
+    slug: 'object-modeling-with-uml',
+    short_description: 'สไลด์ประกอบการเรียนรู้เรื่องโมเดลที่ใช้ออกแบบเชิงวัตถุ จำนวน 24 สไลด์',
+    description: 'สไลด์หน่วยที่ 5 ครอบคลุมส่วนขยายการสร้างแบบจำลองธุรกิจ การดำเนินการออกแบบ และการใช้เครื่องมือสร้างแบบจำลอง พร้อมไฟล์ PDF และ PowerPoint',
+    tags: ['สไลด์นำเสนอ', 'UML', 'PowerPoint', 'หน่วยการเรียนรู้ที่ 5'],
+    cover_image_url: `${unit5Assets}/slides/slide-1.png`,
+    gallery_images: Array.from({ length: 24 }, (_, index) => `${unit5Assets}/slides/slide-${index + 1}.png`),
+    project_url: `${unit5Assets}/Object_Modeling_with_UML.pdf`,
+    source_code_url: `${unit5Assets}/Object_Modeling_with_UML.pptx`,
+    technologies: ['PowerPoint (.pptx)', 'UML', 'Object Modeling'],
+  },
+  {
+    ...unit5Defaults,
+    id: 'unit5-object-modeling-mindmap',
+    title: 'Mind Map โมเดลที่ใช้ออกแบบเชิงวัตถุ',
+    slug: 'object-modeling-mind-map',
+    short_description: 'แผนผังความคิดสรุปโมเดลเชิงวัตถุ ขั้นตอนการออกแบบ และเครื่องมือ UML',
+    description: 'อินโฟกราฟิกสรุปสาระสำคัญ จุดประสงค์ และสมรรถนะของหน่วยที่ 5 พร้อมภาพรวมการออกแบบและการใช้เครื่องมือสร้างแบบจำลอง',
+    tags: ['Mind Map', 'UML', 'หน่วยการเรียนรู้ที่ 5'],
+    cover_image_url: `${unit5Assets}/Object Modeling Mind Map Infographic.png`,
+    project_url: `${unit5Assets}/Object Modeling Mind Map Infographic.png`,
+    technologies: ['Mind Map', 'UML', 'Infographic'],
+  },
+  {
+    ...unit5Defaults,
+    id: 'unit5-object-modeling-quiz',
+    title: 'คำตอบแบบทดสอบหลังเรียน หน่วยการเรียนรู้ที่ 5',
+    slug: 'object-modeling-post-test',
+    short_description: 'อินโฟกราฟิกคำตอบที่เลือกสำหรับแบบทดสอบหลังเรียน 8 ข้อ',
+    description: 'รวบรวมคำตอบที่เลือกในแบบทดสอบหลังเรียนหน่วยที่ 5 ครอบคลุมแผนภาพสถานะ แผนภาพกิจกรรม OCL และการทดสอบข้อกำหนด',
+    tags: ['แบบทดสอบ', 'UML', 'หน่วยการเรียนรู้ที่ 5'],
+    cover_image_url: `${unit5Assets}/แบบทดสอบหลังเรียน_ โมเดลเชิงวัตถุ.png`,
+    project_url: `${unit5Assets}/แบบทดสอบหลังเรียน_ โมเดลเชิงวัตถุ.png`,
+    technologies: ['Quiz Assessment', 'UML', 'Infographic'],
+  },
+  {
+    ...unit5Defaults,
+    id: 'unit5-object-modeling-exercise',
+    title: 'แบบฝึกหัดตอบคำถาม หน่วยการเรียนรู้ที่ 5',
+    slug: 'object-modeling-written-exercise',
+    short_description: 'แนวคำตอบแบบฝึกหัด 5 ข้อ เรื่องแบบจำลองธุรกิจและแผนภาพที่ใช้ในการออกแบบ',
+    description: 'แนวคำตอบเรื่องส่วนขยายการสร้างแบบจำลองธุรกิจ แผนภาพการโต้ตอบ แผนภาพสถานะ แบบจำลองข้อมูลเชิงสัมพันธ์ และแผนภาพลำดับ',
+    tags: ['แบบฝึกหัด', 'UML', 'หน่วยการเรียนรู้ที่ 5'],
+    cover_image_url: `${unit5Assets}/คำตอบหน่วย 5_ โมเดลเชิงวัตถุ.png`,
+    project_url: `${unit5Assets}/คำตอบหน่วย 5_ โมเดลเชิงวัตถุ.png`,
+    technologies: ['Written Exercise', 'UML', 'Infographic'],
+  },
+];
+
 export const INITIAL_PROJECTS: Project[] = [
   // 1. งานแรก (สไลด์ใหญ่สุด)
   {
@@ -391,5 +455,6 @@ export const INITIAL_PROJECTS: Project[] = [
     created_at: new Date('2026-11-16T10:57:00').toISOString(),
     updated_at: new Date('2026-11-16T10:57:00').toISOString(),
     published_at: new Date('2026-11-16T10:57:00').toISOString()
-  }
+  },
+  ...UNIT5_PROJECTS,
 ];

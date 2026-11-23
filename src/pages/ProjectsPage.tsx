@@ -1,6 +1,7 @@
 import React, { useEffect, useState, useMemo, useRef, useCallback } from 'react';
 import { useNavigate, Link, useSearchParams } from 'react-router-dom';
 import { portfolioService } from '../services/portfolioService';
+import { UNIT5_CATEGORY } from '../data/initialProjects';
 import type { Project } from '../types/portfolio';
 import { ProjectCard } from '../components/projects/ProjectCard';
 import Folder, { type FolderItem } from '../components/ui/Folder';
@@ -247,6 +248,17 @@ export const ProjectsPage: React.FC = () => {
   const unit4Items: FolderItem[] = useMemo(() => {
     return projects
       .filter((p) => p.category?.includes('หน่วยการเรียนรู้ที่ 4') || p.tags?.some(t => t.includes('หน่วยการเรียนรู้ที่ 4')))
+      .map((p) => ({
+        title: p.title,
+        description: p.short_description,
+        image: p.cover_image_url,
+        href: `/projects/${p.slug}`,
+      }));
+  }, [projects]);
+
+  const unit5Items: FolderItem[] = useMemo(() => {
+    return projects
+      .filter((p) => p.category?.includes('หน่วยการเรียนรู้ที่ 5') || p.tags?.some(t => t.includes('หน่วยการเรียนรู้ที่ 5')))
       .map((p) => ({
         title: p.title,
         description: p.short_description,
@@ -579,6 +591,59 @@ export const ProjectsPage: React.FC = () => {
                 >
                   <LayoutGrid className="w-4 h-4 text-[#F3EBDD]" />
                   <span>เปิดดูในมุมมอง Grid ({unit4Items.length} ชิ้น)</span>
+                </button>
+              </div>
+            </div>
+
+            {/* 5. โมเดลที่ใช้ออกแบบเชิงวัตถุ หน่วยที่ 5 */}
+            <div
+              className="flex flex-col items-center relative transition-all duration-300 cursor-pointer group"
+              onClick={() => {
+                setSearchQuery('');
+                handleViewModeChange('grid', UNIT5_CATEGORY);
+              }}
+            >
+              <Folder
+                label={UNIT5_CATEGORY}
+                mode="flap"
+                variant="solid"
+                color="#556B38"
+                paperColor="#FAF8F2"
+                theme="light"
+                size={1.25}
+                draggable={false}
+                items={unit5Items}
+                onItemClick={(item) => {
+                  if (item && typeof item === 'object' && 'href' in item && item.href) {
+                    navigate(item.href);
+                  } else {
+                    setSearchQuery('');
+                    handleViewModeChange('grid', UNIT5_CATEGORY);
+                  }
+                }}
+              />
+              <div className="mt-8 text-center max-w-[340px] space-y-3">
+                <div>
+                  <span className="text-lg sm:text-xl font-black text-[#556B38] tracking-wide block leading-snug group-hover:text-[#354724] transition-colors">
+                    โมเดลที่ใช้ออกแบบเชิงวัตถุ
+
+                  </span>
+                  <span className="text-xs sm:text-sm font-bold text-[#80634D] block mt-1">
+                    หน่วยการเรียนรู้ที่ 5
+                  </span>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setSearchQuery('');
+                    handleViewModeChange('grid', UNIT5_CATEGORY);
+                  }}
+                  className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#556B38] hover:bg-[#354724] text-[#FAF8F2] font-bold text-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer"
+                >
+                  <LayoutGrid className="w-4 h-4 text-[#F3EBDD]" />
+                  <span>เปิดดูในมุมมอง Grid ({unit5Items.length} ชิ้น)</span>
                 </button>
               </div>
             </div>
