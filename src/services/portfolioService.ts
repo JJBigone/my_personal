@@ -1,14 +1,15 @@
 import { supabase } from '../utils/supabase';
 import type { Project, ContactMessage } from '../types/portfolio';
-import { INITIAL_PROJECTS, UNIT5_PROJECTS } from '../data/initialProjects';
+import { INITIAL_PROJECTS, UNIT5_PROJECTS, UNIT6_PROJECT } from '../data/initialProjects';
 
 const LOCAL_STORAGE_PROJECTS_KEY = 'portfolio_custom_projects';
 const LOCAL_STORAGE_MESSAGES_KEY = 'portfolio_contact_messages';
+const BUILT_IN_WORKSHOPS = [...UNIT5_PROJECTS, UNIT6_PROJECT];
 
-function withUnit5Projects(projects: Project[]): Project[] {
+function withBuiltInWorkshops(projects: Project[]): Project[] {
   return [
     ...projects,
-    ...UNIT5_PROJECTS.filter((workshop) => !projects.some((project) => project.slug === workshop.slug)),
+    ...BUILT_IN_WORKSHOPS.filter((workshop) => !projects.some((project) => project.slug === workshop.slug)),
   ];
 }
 
@@ -59,11 +60,11 @@ export const portfolioService = {
 
       if (error || !data || data.length === 0) {
         // Fallback to local storage or initial projects
-        return withUnit5Projects(getLocalProjects()).filter(p => p.status === 'published');
+        return withBuiltInWorkshops(getLocalProjects()).filter(p => p.status === 'published');
       }
-      return withUnit5Projects(data as Project[]);
+      return withBuiltInWorkshops(data as Project[]);
     } catch {
-      return withUnit5Projects(getLocalProjects()).filter(p => p.status === 'published');
+      return withBuiltInWorkshops(getLocalProjects()).filter(p => p.status === 'published');
     }
   },
 
@@ -80,10 +81,10 @@ export const portfolioService = {
         // Only return if published or admin
         return data as Project;
       }
-      const local = withUnit5Projects(getLocalProjects()).find(p => p.slug === slug);
+      const local = withBuiltInWorkshops(getLocalProjects()).find(p => p.slug === slug);
       return local || null;
     } catch {
-      const local = withUnit5Projects(getLocalProjects()).find(p => p.slug === slug);
+      const local = withBuiltInWorkshops(getLocalProjects()).find(p => p.slug === slug);
       return local || null;
     }
   },

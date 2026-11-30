@@ -1,6 +1,26 @@
 import type { Project } from '../types/portfolio';
 
 export const UNIT5_CATEGORY = 'โมเดลที่ใช้ออกแบบเชิงวัตถุ หน่วยการเรียนรู้ที่ 5';
+export const UNIT6_CATEGORY = 'แบบทดสอบออนไลน์';
+
+export const UNIT6_PROJECT = {
+  id: 'unit6-online-ooad-quiz',
+  title: 'แบบทดสอบออนไลน์ OOAD',
+  slug: 'online-ooad-quiz',
+  short_description: 'แบบทดสอบออนไลน์วิชาการวิเคราะห์และออกแบบระบบเชิงวัตถุ หน่วยที่ 1–5',
+  description: 'ทำแบบทดสอบหลังเรียนวิชาการวิเคราะห์และออกแบบระบบเชิงวัตถุ (OOAD) ผ่านเว็บไซต์แบบทดสอบออนไลน์',
+  category: UNIT6_CATEGORY,
+  tags: ['แบบทดสอบออนไลน์', 'OOAD'],
+  cover_image_url: '/workshops/online-ooad-quiz.jpg',
+  project_url: 'https://testooad.vercel.app/',
+  technologies: ['OOAD'],
+  is_featured: false,
+  status: 'published',
+  created_at: '2026-11-30T00:00:00+07:00',
+  updated_at: '2026-11-30T00:00:00+07:00',
+  published_at: '2026-11-30T00:00:00+07:00',
+} satisfies Project;
+
 const unit5Assets = '/workshops/workshop-5';
 const unit5Defaults = {
   category: UNIT5_CATEGORY,
@@ -457,4 +477,5 @@ export const INITIAL_PROJECTS: Project[] = [
     published_at: new Date('2026-11-16T10:57:00').toISOString()
   },
   ...UNIT5_PROJECTS,
+  UNIT6_PROJECT,
 ];

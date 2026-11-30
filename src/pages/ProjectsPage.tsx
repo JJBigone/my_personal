@@ -1,12 +1,12 @@
 import React, { useEffect, useState, useMemo, useRef, useCallback } from 'react';
 import { useNavigate, Link, useSearchParams } from 'react-router-dom';
 import { portfolioService } from '../services/portfolioService';
-import { UNIT5_CATEGORY } from '../data/initialProjects';
+import { UNIT5_CATEGORY, UNIT6_CATEGORY, UNIT6_PROJECT } from '../data/initialProjects';
 import type { Project } from '../types/portfolio';
 import { ProjectCard } from '../components/projects/ProjectCard';
 import Folder, { type FolderItem } from '../components/ui/Folder';
 import { ImageLightbox } from '../components/ui/ImageLightbox';
-import { Sparkles, ArrowRight, Layers, LayoutGrid, Search, Filter, X, FileText } from 'lucide-react';
+import { Sparkles, ArrowRight, ExternalLink, Layers, LayoutGrid, Search, Filter, X, FileText } from 'lucide-react';
 
 export const ProjectsPage: React.FC = () => {
   const navigate = useNavigate();
@@ -266,6 +266,18 @@ export const ProjectsPage: React.FC = () => {
         href: `/projects/${p.slug}`,
       }));
   }, [projects]);
+
+  const unit6Items: FolderItem[] = useMemo(() => {
+    return projects
+      .filter((project) => project.category === UNIT6_CATEGORY)
+      .map((project) => ({
+        title: project.title,
+        description: project.short_description,
+        image: project.cover_image_url,
+        href: `/projects/${project.slug}`,
+      }));
+  }, [projects]);
+  const quizUrl = projects.find((project) => project.slug === UNIT6_PROJECT.slug)?.project_url;
 
 
   return (
@@ -595,58 +607,87 @@ export const ProjectsPage: React.FC = () => {
               </div>
             </div>
 
-            {/* 5. โมเดลที่ใช้ออกแบบเชิงวัตถุ หน่วยที่ 5 */}
-            <div
-              className="flex flex-col items-center relative transition-all duration-300 cursor-pointer group"
-              onClick={() => {
+            {[
+              {
+                category: UNIT5_CATEGORY,
+                title: 'โมเดลที่ใช้ออกแบบเชิงวัตถุ',
+                subtitle: 'หน่วยการเรียนรู้ที่ 5',
+                items: unit5Items,
+              },
+              {
+                category: UNIT6_CATEGORY,
+                title: UNIT6_CATEGORY,
+                subtitle: 'โฟลเดอร์ 6',
+                items: unit6Items,
+                quizUrl,
+              },
+            ].map(({ category, title, subtitle, items, quizUrl }) => {
+              const openGrid = () => {
                 setSearchQuery('');
-                handleViewModeChange('grid', UNIT5_CATEGORY);
-              }}
-            >
-              <Folder
-                label={UNIT5_CATEGORY}
-                mode="flap"
-                variant="solid"
-                color="#556B38"
-                paperColor="#FAF8F2"
-                theme="light"
-                size={1.25}
-                draggable={false}
-                items={unit5Items}
-                onItemClick={(item) => {
-                  if (item && typeof item === 'object' && 'href' in item && item.href) {
-                    navigate(item.href);
-                  } else {
-                    setSearchQuery('');
-                    handleViewModeChange('grid', UNIT5_CATEGORY);
-                  }
-                }}
-              />
-              <div className="mt-8 text-center max-w-[340px] space-y-3">
-                <div>
-                  <span className="text-lg sm:text-xl font-black text-[#556B38] tracking-wide block leading-snug group-hover:text-[#354724] transition-colors">
-                    โมเดลที่ใช้ออกแบบเชิงวัตถุ
+                handleViewModeChange('grid', category);
+              };
 
-                  </span>
-                  <span className="text-xs sm:text-sm font-bold text-[#80634D] block mt-1">
-                    หน่วยการเรียนรู้ที่ 5
-                  </span>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    setSearchQuery('');
-                    handleViewModeChange('grid', UNIT5_CATEGORY);
-                  }}
-                  className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#556B38] hover:bg-[#354724] text-[#FAF8F2] font-bold text-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer"
+              return (
+                <div
+                  key={category}
+                  className="flex flex-col items-center relative transition-all duration-300 cursor-pointer group"
+                  onClick={openGrid}
                 >
-                  <LayoutGrid className="w-4 h-4 text-[#F3EBDD]" />
-                  <span>เปิดดูในมุมมอง Grid ({unit5Items.length} ชิ้น)</span>
-                </button>
-              </div>
-            </div>
+                  <Folder
+                    label={category}
+                    mode="flap"
+                    variant="solid"
+                    color="#556B38"
+                    paperColor="#FAF8F2"
+                    theme="light"
+                    size={1.25}
+                    draggable={false}
+                    items={items}
+                    onItemClick={(item) => {
+                      if (item && typeof item === 'object' && 'href' in item && item.href) {
+                        navigate(item.href);
+                      } else {
+                        openGrid();
+                      }
+                    }}
+                  />
+                  <div className="mt-8 text-center max-w-[340px] space-y-3">
+                    <div>
+                      <span className="text-lg sm:text-xl font-black text-[#556B38] tracking-wide block leading-snug group-hover:text-[#354724] transition-colors">
+                        {title}
+                      </span>
+                      <span className="text-xs sm:text-sm font-bold text-[#80634D] block mt-1">
+                        {subtitle}
+                      </span>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        openGrid();
+                      }}
+                      className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#556B38] hover:bg-[#354724] text-[#FAF8F2] font-bold text-sm shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer"
+                    >
+                      <LayoutGrid className="w-4 h-4 text-[#F3EBDD]" />
+                      <span>เปิดดูในมุมมอง Grid ({items.length} ชิ้น)</span>
+                    </button>
+                    {quizUrl && (
+                      <a
+                        href={quizUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        className="mx-auto flex w-fit items-center gap-1.5 text-sm font-semibold text-[#355746] hover:underline"
+                      >
+                        ทำแบบทดสอบออนไลน์
+                        <ExternalLink className="w-4 h-4" />
+                      </a>
+                    )}
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
         )

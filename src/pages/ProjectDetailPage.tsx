@@ -2,6 +2,7 @@ import React, { useEffect, useState, useCallback, useRef } from 'react';
 import { useParams, Link, useLocation, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
 import { portfolioService } from '../services/portfolioService';
+import { UNIT6_PROJECT } from '../data/initialProjects';
 import type { Project } from '../types/portfolio';
 import { ImageLightbox } from '../components/ui/ImageLightbox';
 import { 
@@ -213,7 +214,7 @@ export const ProjectDetailPage: React.FC = () => {
                   <span>
                     {project.project_url.endsWith('.pdf')
                       ? 'เปิดดูเอกสาร PDF เต็มจอ'
-                      : 'Live Demonstration'}
+                      : project.slug === UNIT6_PROJECT.slug ? 'ทำแบบทดสอบออนไลน์' : 'Live Demonstration'}
                   </span>
                   <ExternalLink className="w-4 h-4" />
                 </a>
