@@ -4,7 +4,6 @@ import { Sheet, SheetContent, SheetTrigger, SheetTitle, SheetClose } from "@/com
 import { NavigationMenu, NavigationMenuItem, NavigationMenuList } from "@/components/ui/navigation-menu";
 import { cn } from "@/lib/utils";
 import { Menu, X, ArrowUpRight } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import { motion } from "motion/react";
 
 export type NavigationSection = {
@@ -17,19 +16,6 @@ type HeaderProps = {
   navigationData: NavigationSection[];
   className?: string;
 };
-
-const CollaborateButton = ({ className }: { className?: string }) => (
-  <Link to="/contact">
-    <Button className={cn("relative text-xs sm:text-sm font-semibold rounded-full h-10 p-1 ps-4 pe-11 group transition-all duration-500 hover:ps-11 hover:pe-4 w-fit overflow-hidden bg-[#355746] hover:bg-[#243D32] text-[#FAF8F2] shadow-md cursor-pointer", className)}>
-      <span className="relative z-10 transition-all duration-500">
-        Let's Connect
-      </span>
-      <span className="absolute right-1 w-8 h-8 bg-[#FAF8F2] text-[#243D32] rounded-full flex items-center justify-center transition-all duration-500 group-hover:right-[calc(100%-36px)] group-hover:rotate-45">
-        <ArrowUpRight size={14} />
-      </span>
-    </Button>
-  </Link>
-);
 
 export const Header = ({ navigationData, className }: HeaderProps) => {
   const [sticky, setSticky] = useState(false);
@@ -113,68 +99,63 @@ export const Header = ({ navigationData, className }: HeaderProps) => {
           </NavigationMenu>
         </div>
 
-        {/* Desktop CTA & Mobile Menu */}
-        <div className="flex items-center gap-3">
-          <CollaborateButton className="hidden sm:flex" />
-
-          <div className="md:hidden">
-            <Sheet open={isOpen} onOpenChange={setIsOpen}>
-              <SheetTrigger asChild>
-                <button
-                  type="button"
-                  className="rounded-full glass-panel p-2.5 text-[#243D32] hover:bg-[#FAF8F2] transition-colors cursor-pointer"
-                  aria-label="Toggle menu"
-                >
-                  <Menu width={18} height={18} />
-                </button>
-              </SheetTrigger>
-
-              <SheetContent
-                showCloseButton={false}
-                side="right"
-                className="w-full sm:w-80 p-6 glass-panel flex flex-col justify-between border-l border-[#D9C8AA]/40"
+        {/* Mobile Menu */}
+        <div className="md:hidden">
+          <Sheet open={isOpen} onOpenChange={setIsOpen}>
+            <SheetTrigger asChild>
+              <button
+                type="button"
+                className="rounded-full glass-panel p-2.5 text-[#243D32] hover:bg-[#FAF8F2] transition-colors cursor-pointer"
+                aria-label="Toggle menu"
               >
-                <div>
-                  <div className="flex items-center justify-between pb-6 border-b border-[#D9C8AA]/30">
-                    <div className="flex items-center gap-2">
-                      <img src="/logo.png" alt="Logo" className="w-8 h-8 rounded-full object-cover" />
-                      <span className="font-bold text-sm text-[#243D32]">Pacharaphum</span>
-                    </div>
-                    <SheetClose asChild>
-                      <button
-                        type="button"
-                        className="rounded-full glass-panel p-2 text-[#746F64] hover:text-[#243D32] cursor-pointer"
-                      >
-                        <X width={16} height={16} />
-                      </button>
-                    </SheetClose>
-                  </div>
+                <Menu width={18} height={18} />
+              </button>
+            </SheetTrigger>
 
-                  <div className="py-6 space-y-2">
-                    <SheetTitle className="sr-only">Mobile Menu</SheetTitle>
-                    {navigationData.map((item) => (
-                      <Link
-                        key={item.title}
-                        to={item.href}
-                        onClick={() => setIsOpen(false)}
-                        className="flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold text-[#243D32] hover:bg-[#355746] hover:text-[#FAF8F2] transition-colors"
-                      >
-                        <span>{item.title}</span>
-                        <ArrowUpRight className="w-4 h-4 opacity-60" />
-                      </Link>
-                    ))}
+            <SheetContent
+              showCloseButton={false}
+              side="right"
+              className="w-full sm:w-80 p-6 glass-panel flex flex-col justify-between border-l border-[#D9C8AA]/40"
+            >
+              <div>
+                <div className="flex items-center justify-between pb-6 border-b border-[#D9C8AA]/30">
+                  <div className="flex items-center gap-2">
+                    <img src="/logo.png" alt="Logo" className="w-8 h-8 rounded-full object-cover" />
+                    <span className="font-bold text-sm text-[#243D32]">Pacharaphum</span>
                   </div>
+                  <SheetClose asChild>
+                    <button
+                      type="button"
+                      className="rounded-full glass-panel p-2 text-[#746F64] hover:text-[#243D32] cursor-pointer"
+                    >
+                      <X width={16} height={16} />
+                    </button>
+                  </SheetClose>
                 </div>
 
-                <div className="pt-4 border-t border-[#D9C8AA]/30 space-y-3">
-                  <CollaborateButton className="w-full justify-center" />
-                  <p className="text-[11px] text-[#746F64] text-center">
-                    © {new Date().getFullYear()} Pacharaphum Profile
-                  </p>
+                <div className="py-6 space-y-2">
+                  <SheetTitle className="sr-only">Mobile Menu</SheetTitle>
+                  {navigationData.map((item) => (
+                    <Link
+                      key={item.title}
+                      to={item.href}
+                      onClick={() => setIsOpen(false)}
+                      className="flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold text-[#243D32] hover:bg-[#355746] hover:text-[#FAF8F2] transition-colors"
+                    >
+                      <span>{item.title}</span>
+                      <ArrowUpRight className="w-4 h-4 opacity-60" />
+                    </Link>
+                  ))}
                 </div>
-              </SheetContent>
-            </Sheet>
-          </div>
+              </div>
+
+              <div className="pt-4 border-t border-[#D9C8AA]/30 space-y-3">
+                <p className="text-[11px] text-[#746F64] text-center">
+                  © {new Date().getFullYear()} Pacharaphum Profile
+                </p>
+              </div>
+            </SheetContent>
+          </Sheet>
         </div>
       </div>
     </motion.header>

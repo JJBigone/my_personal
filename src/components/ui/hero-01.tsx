@@ -46,14 +46,6 @@ export default function AgencyHeroSection({
       title: "Projects",
       href: "/projects",
     },
-    {
-      title: "Skills",
-      href: "/skills",
-    },
-    {
-      title: "Contact",
-      href: "/contact",
-    },
   ];
 
   const brandList: BrandList[] = [
