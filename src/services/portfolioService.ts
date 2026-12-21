@@ -1,10 +1,10 @@
 import { supabase } from '../utils/supabase';
 import type { Project, ContactMessage } from '../types/portfolio';
-import { INITIAL_PROJECTS, UNIT5_PROJECTS, UNIT6_PROJECT } from '../data/initialProjects';
+import { INITIAL_PROJECTS, UNIT5_PROJECTS, UNIT6_PROJECTS, ONLINE_QUIZ_PROJECT } from '../data/initialProjects';
 
 const LOCAL_STORAGE_PROJECTS_KEY = 'portfolio_custom_projects';
 const LOCAL_STORAGE_MESSAGES_KEY = 'portfolio_contact_messages';
-const BUILT_IN_WORKSHOPS = [...UNIT5_PROJECTS, UNIT6_PROJECT];
+const BUILT_IN_WORKSHOPS = [...UNIT5_PROJECTS, ...UNIT6_PROJECTS, ONLINE_QUIZ_PROJECT];
 
 function withBuiltInWorkshops(projects: Project[]): Project[] {
   return [

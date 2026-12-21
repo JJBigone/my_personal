@@ -1,15 +1,15 @@
 import type { Project } from '../types/portfolio';
 
 export const UNIT5_CATEGORY = 'โมเดลที่ใช้ออกแบบเชิงวัตถุ หน่วยการเรียนรู้ที่ 5';
-export const UNIT6_CATEGORY = 'แบบทดสอบออนไลน์';
+export const ONLINE_QUIZ_CATEGORY = 'แบบทดสอบออนไลน์';
 
-export const UNIT6_PROJECT = {
+export const ONLINE_QUIZ_PROJECT = {
   id: 'unit6-online-ooad-quiz',
   title: 'แบบทดสอบออนไลน์ OOAD',
   slug: 'online-ooad-quiz',
   short_description: 'แบบทดสอบออนไลน์วิชาการวิเคราะห์และออกแบบระบบเชิงวัตถุ หน่วยที่ 1–5',
   description: 'ทำแบบทดสอบหลังเรียนวิชาการวิเคราะห์และออกแบบระบบเชิงวัตถุ (OOAD) ผ่านเว็บไซต์แบบทดสอบออนไลน์',
-  category: UNIT6_CATEGORY,
+  category: ONLINE_QUIZ_CATEGORY,
   tags: ['แบบทดสอบออนไลน์', 'OOAD'],
   cover_image_url: '/workshops/online-ooad-quiz.jpg',
   project_url: 'https://testooad.vercel.app/',
@@ -20,6 +20,47 @@ export const UNIT6_PROJECT = {
   updated_at: '2026-11-30T00:00:00+07:00',
   published_at: '2026-11-30T00:00:00+07:00',
 } satisfies Project;
+
+export const UNIT6_TITLE = 'การวิเคราะห์และออกแบบโปรแกรมทางธุรกิจ';
+export const UNIT6_CATEGORY = `${UNIT6_TITLE} หน่วยการเรียนรู้ที่ 6`;
+const unit6Assets = '/workshops/workshop-6';
+const unit6Defaults = {
+  category: UNIT6_CATEGORY,
+  is_featured: false,
+  status: 'published',
+  created_at: '2026-12-21T00:00:00+07:00',
+  updated_at: '2026-12-21T00:00:00+07:00',
+  published_at: '2026-12-21T00:00:00+07:00',
+} as const;
+
+export const UNIT6_PROJECTS: Project[] = [
+  {
+    ...unit6Defaults,
+    id: 'unit6-business-program-design-pptx',
+    title: `สไลด์${UNIT6_TITLE}`,
+    slug: 'business-program-analysis-and-design',
+    short_description: 'สไลด์การวิเคราะห์และออกแบบโปรแกรมทางธุรกิจ จำนวน 22 สไลด์',
+    description: 'ศึกษาหลักการพัฒนาระบบเชิงวัตถุและการประยุกต์ใช้กับระบบงานทางธุรกิจ พร้อมไฟล์ PDF และ PowerPoint',
+    tags: ['สไลด์นำเสนอ', 'PowerPoint', 'หน่วยการเรียนรู้ที่ 6'],
+    cover_image_url: `${unit6Assets}/slides/slide-1.png`,
+    gallery_images: Array.from({ length: 22 }, (_, i) => `${unit6Assets}/slides/slide-${i + 1}.png`),
+    project_url: `${unit6Assets}/slides.pdf`,
+    source_code_url: `${unit6Assets}/slides.pptx`,
+    technologies: ['PowerPoint (.pptx)', 'OOAD'],
+  },
+  {
+    ...unit6Defaults,
+    id: 'unit6-business-program-design-mindmap',
+    title: `Mind Map ${UNIT6_TITLE}`,
+    slug: 'business-program-analysis-and-design-mind-map',
+    short_description: 'แผนผังความคิดสรุปหลักการพัฒนาระบบเชิงวัตถุ',
+    description: 'สรุปองค์ประกอบของคลาส แนวคิดเชิงวัตถุ และขั้นตอนการวิเคราะห์และออกแบบระบบงานทางธุรกิจ',
+    tags: ['Mind Map', 'OOAD', 'หน่วยการเรียนรู้ที่ 6'],
+    cover_image_url: `${unit6Assets}/mindmap.png`,
+    project_url: `${unit6Assets}/mindmap.png`,
+    technologies: ['Mind Map', 'OOAD'],
+  },
+];
 
 const unit5Assets = '/workshops/workshop-5';
 const unit5Defaults = {
@@ -477,5 +518,6 @@ export const INITIAL_PROJECTS: Project[] = [
     published_at: new Date('2026-11-16T10:57:00').toISOString()
   },
   ...UNIT5_PROJECTS,
-  UNIT6_PROJECT,
+  ...UNIT6_PROJECTS,
+  ONLINE_QUIZ_PROJECT,
 ];

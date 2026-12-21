@@ -1,7 +1,7 @@
 import React, { useEffect, useState, useMemo, useRef, useCallback } from 'react';
 import { useNavigate, Link, useSearchParams } from 'react-router-dom';
 import { portfolioService } from '../services/portfolioService';
-import { UNIT5_CATEGORY, UNIT6_CATEGORY, UNIT6_PROJECT } from '../data/initialProjects';
+import { UNIT5_CATEGORY, UNIT6_CATEGORY, UNIT6_TITLE, ONLINE_QUIZ_CATEGORY, ONLINE_QUIZ_PROJECT } from '../data/initialProjects';
 import type { Project } from '../types/portfolio';
 import { ProjectCard } from '../components/projects/ProjectCard';
 import Folder, { type FolderItem } from '../components/ui/Folder';
@@ -267,17 +267,17 @@ export const ProjectsPage: React.FC = () => {
       }));
   }, [projects]);
 
-  const unit6Items: FolderItem[] = useMemo(() => {
+  const itemsForCategory = (category: string): FolderItem[] => {
     return projects
-      .filter((project) => project.category === UNIT6_CATEGORY)
+      .filter((project) => project.category === category)
       .map((project) => ({
         title: project.title,
         description: project.short_description,
         image: project.cover_image_url,
         href: `/projects/${project.slug}`,
       }));
-  }, [projects]);
-  const quizUrl = projects.find((project) => project.slug === UNIT6_PROJECT.slug)?.project_url;
+  };
+  const quizUrl = projects.find((project) => project.slug === ONLINE_QUIZ_PROJECT.slug)?.project_url;
 
 
   return (
@@ -616,9 +616,15 @@ export const ProjectsPage: React.FC = () => {
               },
               {
                 category: UNIT6_CATEGORY,
-                title: UNIT6_CATEGORY,
-                subtitle: 'โฟลเดอร์ 6',
-                items: unit6Items,
+                title: UNIT6_TITLE,
+                subtitle: 'หน่วยการเรียนรู้ที่ 6',
+                items: itemsForCategory(UNIT6_CATEGORY),
+              },
+              {
+                category: ONLINE_QUIZ_CATEGORY,
+                title: ONLINE_QUIZ_CATEGORY,
+                subtitle: 'หน่วยการเรียนรู้ที่ 1–5',
+                items: itemsForCategory(ONLINE_QUIZ_CATEGORY),
                 quizUrl,
               },
             ].map(({ category, title, subtitle, items, quizUrl }) => {
