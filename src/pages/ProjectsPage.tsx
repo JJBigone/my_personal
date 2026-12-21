@@ -6,7 +6,7 @@ import type { Project } from '../types/portfolio';
 import { ProjectCard } from '../components/projects/ProjectCard';
 import Folder, { type FolderItem } from '../components/ui/Folder';
 import { ImageLightbox } from '../components/ui/ImageLightbox';
-import { Sparkles, ArrowRight, ExternalLink, Layers, LayoutGrid, Search, Filter, X, FileText } from 'lucide-react';
+import { Sparkles, ArrowRight, ExternalLink, Layers, LayoutGrid, Search, ChevronLeft, ChevronRight, X, FileText } from 'lucide-react';
 
 export const ProjectsPage: React.FC = () => {
   const navigate = useNavigate();
@@ -187,6 +187,51 @@ export const ProjectsPage: React.FC = () => {
     });
     return Array.from(set);
   }, [projects]);
+
+  const categoryBar = useRef<HTMLDivElement>(null);
+  const [canScrollLeft, setCanScrollLeft] = useState(false);
+  const [canScrollRight, setCanScrollRight] = useState(false);
+
+  useEffect(() => {
+    const bar = categoryBar.current;
+    if (!bar) return;
+
+    const updateArrows = () => {
+      setCanScrollLeft(bar.scrollLeft > 1);
+      setCanScrollRight(bar.scrollLeft + bar.clientWidth < bar.scrollWidth - 1);
+    };
+
+    const onWheel = (event: WheelEvent) => {
+      if (event.ctrlKey || event.shiftKey || Math.abs(event.deltaX) >= Math.abs(event.deltaY)) return;
+      const before = bar.scrollLeft;
+      const scale = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? bar.clientWidth : 1;
+      bar.scrollLeft += event.deltaY * scale;
+      // Let the page scroll normally at either end of the list.
+      if (bar.scrollLeft !== before) event.preventDefault();
+    };
+
+    const observer = new ResizeObserver(updateArrows);
+    observer.observe(bar);
+    bar.addEventListener('scroll', updateArrows);
+    bar.addEventListener('wheel', onWheel, { passive: false });
+    updateArrows();
+    return () => {
+      observer.disconnect();
+      bar.removeEventListener('scroll', updateArrows);
+      bar.removeEventListener('wheel', onWheel);
+    };
+  }, [viewMode, categories]);
+
+  useEffect(() => {
+    categoryBar.current?.querySelector('[aria-pressed="true"]')?.scrollIntoView({
+      inline: 'nearest', block: 'nearest',
+    });
+  }, [viewMode, categories, selectedCategory]);
+
+  const scrollCategories = (direction: number) => {
+    const bar = categoryBar.current;
+    if (bar) bar.scrollBy({ left: direction * bar.clientWidth * 0.8, behavior: 'smooth' });
+  };
 
   // Filter projects by category and search term for Grid View
   const filteredProjects = useMemo(() => {
@@ -703,26 +748,49 @@ export const ProjectsPage: React.FC = () => {
           {/* Filter and Search Bar for Projects Grid */}
           <section className="glass-panel rounded-3xl p-4 sm:p-6 shadow-md flex flex-col md:flex-row gap-4 items-center justify-between">
             {/* Category Pills */}
-            <div className="flex items-center gap-2 overflow-x-auto w-full md:w-auto pb-2 md:pb-0 scrollbar-none">
-              <Filter className="w-4 h-4 text-[#80634D] hidden sm:block mr-1" />
-              {categories.map((cat) => (
-                <button
-                  key={cat}
-                  type="button"
-                  onClick={() => handleCategoryChange(cat)}
-                  className={`px-4 py-2 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#355746] cursor-pointer ${
-                    selectedCategory === cat
-                      ? 'bg-[#355746] text-[#FAF8F2] shadow-sm'
-                      : 'bg-[#FAF8F2]/60 hover:bg-[#FAF8F2] text-[#4B382D]'
-                  }`}
-                >
-                  {cat}
-                </button>
-              ))}
+            <div className="flex items-center gap-2 w-full min-w-0 md:flex-1">
+              <button
+                type="button"
+                aria-label="เลื่อนหมวดหมู่ไปทางซ้าย"
+                disabled={!canScrollLeft}
+                onClick={() => scrollCategories(-1)}
+                className="shrink-0 rounded-full p-2 text-[#355746] bg-[#FAF8F2] enabled:hover:bg-[#E4E9DA] enabled:cursor-pointer disabled:opacity-30"
+              >
+                <ChevronLeft className="size-5" />
+              </button>
+              <div
+                ref={categoryBar}
+                className="flex min-w-0 flex-1 items-center gap-2 overflow-x-auto overscroll-x-contain p-1 [scrollbar-width:none]"
+              >
+                {categories.map((cat) => (
+                  <button
+                    key={cat}
+                    aria-pressed={selectedCategory === cat}
+                    type="button"
+                    onClick={() => handleCategoryChange(cat)}
+                    className={`shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#355746] cursor-pointer ${
+                      selectedCategory === cat
+                        ? 'bg-[#355746] text-[#FAF8F2] shadow-sm'
+                        : 'bg-[#FAF8F2]/60 hover:bg-[#FAF8F2] text-[#4B382D]'
+                    }`}
+                  >
+                    {cat}
+                  </button>
+                ))}
+              </div>
+              <button
+                type="button"
+                aria-label="เลื่อนหมวดหมู่ไปทางขวา"
+                disabled={!canScrollRight}
+                onClick={() => scrollCategories(1)}
+                className="shrink-0 rounded-full p-2 text-[#355746] bg-[#FAF8F2] enabled:hover:bg-[#E4E9DA] enabled:cursor-pointer disabled:opacity-30"
+              >
+                <ChevronRight className="size-5" />
+              </button>
             </div>
 
             {/* Search Input with Clear Button */}
-            <div className="relative w-full md:w-80">
+            <div className="relative w-full shrink-0 md:w-64 lg:w-80">
               <Search className="w-4 h-4 text-[#746F64] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="text"
